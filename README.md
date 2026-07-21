@@ -16,12 +16,19 @@ Predicts two outcomes for hospital patients from the same dataset:
 
 ## Project Structure
 hospital-analytics/
+
 ├── data/ # raw dataset
+
 ├── notebooks/ # EDA
+
 ├── src/ # preprocess.py, utils.py, train.py
+
 ├── models/ # saved .pkl models and scalers
+
 ├── results/ # evaluation metrics (JSON)
+
 ├── requirements.txt
+
 └── README.md
 
 ## How to Run
