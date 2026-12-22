@@ -1,0 +1,11 @@
+# Pinned for reproducibility. The ML stack below is the combination the
+# committed metrics were produced with.
+scikit-learn==1.8.0
+pandas==3.0.2
+numpy==2.4.4
+joblib==1.5.3
+
+# Serving
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
