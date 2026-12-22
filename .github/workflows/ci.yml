@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+
+      - name: Test
+        run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Builds the image, which also trains the model. Catches the case where
+      # the suite passes locally but the container cannot produce an artifact.
+      - name: Build image
+        run: docker build -t los-predictor:ci .
+
+      - name: Verify the container serves predictions
+        run: |
+          docker run -d --name los -p 8000:8000 los-predictor:ci
+          for i in $(seq 1 30); do
+            if curl -sf localhost:8000/health > /dev/null; then break; fi
+            sleep 2
+          done
+          curl -sf localhost:8000/health | tee /dev/stderr | grep -q '"status":"ok"'
+          curl -sf -X POST localhost:8000/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"age":71,"severity_score":6.2,"admission_type":"Emergency","service_line":"Cardiology"}' \
+            | tee /dev/stderr | grep -q predicted_days
+          docker rm -f los
