@@ -1,0 +1,98 @@
+{
+  "model_version": "0.1.0",
+  "trained_at": "2026-12-22T17:06:17.802009+00:00",
+  "selected_model": "ridge",
+  "model_selection": {
+    "ridge": {
+      "cv_mae_mean": 1.0667493391202245,
+      "cv_mae_std": 0.018345123842726227
+    },
+    "gradient_boosting": {
+      "cv_mae_mean": 1.079594330304367,
+      "cv_mae_std": 0.020371978465695273
+    }
+  },
+  "selection_margin_pct": 1.19,
+  "data_is_synthetic": true,
+  "n_train": 9600,
+  "n_test": 2400,
+  "features": [
+    "age",
+    "num_prior_admissions",
+    "num_comorbidities",
+    "severity_score",
+    "num_lab_tests",
+    "admission_type",
+    "service_line",
+    "insurance_type",
+    "admitted_via_ed",
+    "had_surgery"
+  ],
+  "target": "length_of_stay_days",
+  "target_units": "days",
+  "metrics": {
+    "test": {
+      "mae": 1.035359954455852,
+      "rmse": 1.5239033796702632,
+      "r2": 0.2380791954666558
+    },
+    "interval": {
+      "lower_quantile": 0.1,
+      "upper_quantile": 0.9,
+      "nominal_coverage": 0.8,
+      "realised_coverage": 0.75
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "had_surgery",
+      "mae_increase_when_shuffled": 0.082,
+      "std": 0.0003
+    },
+    {
+      "feature": "admission_type",
+      "mae_increase_when_shuffled": 0.0787,
+      "std": 0.0044
+    },
+    {
+      "feature": "age",
+      "mae_increase_when_shuffled": 0.0366,
+      "std": 0.0022
+    },
+    {
+      "feature": "severity_score",
+      "mae_increase_when_shuffled": 0.0306,
+      "std": 0.0015
+    },
+    {
+      "feature": "service_line",
+      "mae_increase_when_shuffled": 0.0303,
+      "std": 0.0023
+    },
+    {
+      "feature": "admitted_via_ed",
+      "mae_increase_when_shuffled": 0.0303,
+      "std": 0.0002
+    },
+    {
+      "feature": "num_comorbidities",
+      "mae_increase_when_shuffled": 0.0186,
+      "std": 0.0028
+    },
+    {
+      "feature": "num_prior_admissions",
+      "mae_increase_when_shuffled": 0.0047,
+      "std": 0.0001
+    },
+    {
+      "feature": "num_lab_tests",
+      "mae_increase_when_shuffled": 0.0016,
+      "std": 0.0006
+    },
+    {
+      "feature": "insurance_type",
+      "mae_increase_when_shuffled": -0.0001,
+      "std": 0.0001
+    }
+  ]
+}
