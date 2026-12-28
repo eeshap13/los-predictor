@@ -24,7 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import joblib
 import numpy as np
@@ -172,7 +172,7 @@ def train(cv_folds: int = 5, importance_repeats: int = 5) -> dict:
                 "std": round(float(s), 4),
             }
             for name, m, s in zip(
-                FEATURE_COLUMNS, perm.importances_mean, perm.importances_std
+                FEATURE_COLUMNS, perm.importances_mean, perm.importances_std, strict=True
             )
         ),
         key=lambda d: d["mae_increase_when_shuffled"],
@@ -182,7 +182,7 @@ def train(cv_folds: int = 5, importance_repeats: int = 5) -> dict:
 
     metadata = {
         "model_version": MODEL_VERSION,
-        "trained_at": datetime.now(timezone.utc).isoformat(),
+        "trained_at": datetime.now(UTC).isoformat(),
         "selected_model": best_label,
         "model_selection": selection,
         "selection_margin_pct": round(margin, 2),

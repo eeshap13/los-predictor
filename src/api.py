@@ -112,7 +112,7 @@ def _predict_frame(frame: pd.DataFrame) -> list[Prediction]:
     upper = bundle["upper"].predict(frame)
 
     results = []
-    for raw_p, raw_lo, raw_hi in zip(point, lower, upper):
+    for raw_p, raw_lo, raw_hi in zip(point, lower, upper, strict=True):
         # Quantile models are fitted independently, so nothing guarantees
         # lower <= point <= upper for a given input. Crossing quantiles are a
         # known artifact of that approach and are repaired here rather than
