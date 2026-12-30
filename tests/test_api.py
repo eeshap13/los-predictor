@@ -14,7 +14,6 @@ VALID = {
     "num_lab_tests": 18,
     "admission_type": "Emergency",
     "service_line": "Cardiology",
-    "insurance_type": "Medicare",
     "admitted_via_ed": True,
     "had_surgery": False,
 }
@@ -87,7 +86,6 @@ def test_predict_matches_offline_pipeline(client):
         ("num_comorbidities", -1),
         ("admission_type", "Walk-in"),
         ("service_line", "Hyperbaric Medicine"),
-        ("insurance_type", "Crypto"),
     ],
 )
 def test_out_of_range_input_is_rejected(client, field, bad_value):

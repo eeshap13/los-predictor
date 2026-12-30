@@ -18,14 +18,11 @@ AdmissionType = Literal["Emergency", "Urgent", "Elective"]
 ServiceLine = Literal[
     "Medicine", "Surgery", "Cardiology", "Neurology", "Orthopedics", "Oncology"
 ]
-InsuranceType = Literal["Medicare", "Medicaid", "Private", "Self-pay"]
-
 # Guard against config and schema drifting apart. Literal types cannot be built
 # from a dict at runtime in a way mypy understands, so they are written out
 # above and checked against config here.
 assert set(CATEGORY_LEVELS["admission_type"]) == set(AdmissionType.__args__)
 assert set(CATEGORY_LEVELS["service_line"]) == set(ServiceLine.__args__)
-assert set(CATEGORY_LEVELS["insurance_type"]) == set(InsuranceType.__args__)
 
 
 class Admission(BaseModel):
@@ -46,7 +43,6 @@ class Admission(BaseModel):
     )
     admission_type: AdmissionType
     service_line: ServiceLine
-    insurance_type: InsuranceType = "Private"
     admitted_via_ed: bool = Field(
         False, description="Whether the patient arrived through the emergency dept"
     )
@@ -65,7 +61,6 @@ class Admission(BaseModel):
                     "num_lab_tests": 18,
                     "admission_type": "Emergency",
                     "service_line": "Cardiology",
-                    "insurance_type": "Medicare",
                     "admitted_via_ed": True,
                     "had_surgery": False,
                 }

@@ -47,9 +47,6 @@ def generate_synthetic_cohort(n: int = 12_000, seed: int = RANDOM_STATE) -> pd.D
     service_line = rng.choice(
         CATEGORY_LEVELS["service_line"], n, p=[0.30, 0.20, 0.16, 0.12, 0.13, 0.09]
     )
-    insurance_type = rng.choice(
-        CATEGORY_LEVELS["insurance_type"], n, p=[0.45, 0.18, 0.33, 0.04]
-    )
 
     admitted_via_ed = (admission_type == "Emergency") | (
         rng.random(n) < 0.12
@@ -86,7 +83,6 @@ def generate_synthetic_cohort(n: int = 12_000, seed: int = RANDOM_STATE) -> pd.D
             "num_lab_tests": lab_tests,
             "admission_type": admission_type,
             "service_line": service_line,
-            "insurance_type": insurance_type,
             "admitted_via_ed": admitted_via_ed,
             "had_surgery": had_surgery,
             TARGET: los,

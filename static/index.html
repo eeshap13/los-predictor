@@ -180,11 +180,6 @@
         <label><span class="lab">Comorbidities</span><input type="number" id="num_comorbidities" value="4" min="0" max="30"></label>
 
         <label><span class="lab">Labs in first 24h</span><input type="number" id="num_lab_tests" value="18" min="0" max="500"></label>
-        <label><span class="lab">Insurance</span>
-          <select id="insurance_type">
-            <option>Medicare</option><option>Medicaid</option><option selected>Private</option><option>Self-pay</option>
-          </select>
-        </label>
 
         <div class="checks">
           <span class="check"><input type="checkbox" id="admitted_via_ed" checked><label for="admitted_via_ed">Arrived via emergency dept</label></span>
@@ -212,7 +207,7 @@
 
 <script>
 const NUMS = ["age","severity_score","num_prior_admissions","num_comorbidities","num_lab_tests"];
-const CATS = ["admission_type","service_line","insurance_type"];
+const CATS = ["admission_type","service_line"];
 const BOOLS = ["admitted_via_ed","had_surgery"];
 const out = document.getElementById("out");
 const card = document.getElementById("card");

@@ -28,7 +28,6 @@ NUMERIC_FEATURES = [
 CATEGORICAL_FEATURES = [
     "admission_type",
     "service_line",
-    "insurance_type",
 ]
 
 BOOLEAN_FEATURES = [
@@ -51,7 +50,6 @@ CATEGORY_LEVELS = {
         "Orthopedics",
         "Oncology",
     ],
-    "insurance_type": ["Medicare", "Medicaid", "Private", "Self-pay"],
 }
 
 # Quantiles used for the prediction interval.
