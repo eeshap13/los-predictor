@@ -6,193 +6,146 @@
 <title>Hospital length-of-stay predictor</title>
 <style>
   :root {
-    --paper: #f4f5f2;
-    --panel: #fbfbf9;
-    --ink: #14171a;
-    --muted: #5c6169;
-    --rule: #d5d8d2;
-    --signal: #175e63;
-    --signal-soft: #cadcda;
-    --warn-bg: #f6efe2;
-    --warn-ink: #6b5420;
-    --serif: "Iowan Old Style", "Source Serif 4", Georgia, "Times New Roman", serif;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --bg: #ffffff;
+    --panel: #f7f8f8;
+    --text: #1c1f23;
+    --muted: #61666d;
+    --line: #dfe2e5;
+    --accent: #2d6a73;
+    --accent-dark: #22545c;
+    --band: #d9e6e8;
+    --notice-bg: #fdf7ea;
+    --notice-text: #6b5a2e;
+    --error: #a23b2e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #16181a;
+      --panel: #1e2124;
+      --text: #e6e8ea;
+      --muted: #9aa0a6;
+      --line: #32373c;
+      --accent: #5ea3ac;
+      --accent-dark: #74b4bc;
+      --band: #2b3c3f;
+      --notice-bg: #2a2518;
+      --notice-text: #d4c08a;
+      --error: #e08b7e;
+    }
   }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 15px;
     line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
   }
 
-  .wrap { max-width: 61rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .wrap { max-width: 58rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
 
-  header { border-bottom: 1px solid var(--rule); padding-bottom: 1.4rem; }
-
-  h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(1.6rem, 4vw, 2.3rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    margin: 0 0 0.4rem;
-  }
-
-  .standfirst {
-    color: var(--muted);
-    max-width: 46ch;
-    margin: 0;
-  }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.3rem; }
+  .sub { color: var(--muted); margin: 0; max-width: 48ch; }
 
   .notice {
-    display: flex;
-    gap: 0.6rem;
-    background: var(--warn-bg);
-    color: var(--warn-ink);
-    border-radius: 3px;
-    padding: 0.7rem 0.85rem;
-    margin: 1.4rem 0 0;
-    font-size: 0.86rem;
-    line-height: 1.45;
+    background: var(--notice-bg);
+    color: var(--notice-text);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.65rem 0.8rem;
+    margin-top: 1.2rem;
+    font-size: 0.87rem;
   }
-  .notice svg { flex: none; margin-top: 0.15rem; }
 
   .cols {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 2.75rem;
-    margin-top: 2.25rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem;
+    margin-top: 1.75rem;
     align-items: start;
   }
-  @media (max-width: 47rem) {
-    .cols { grid-template-columns: 1fr; gap: 2.25rem; }
-  }
+  @media (max-width: 46rem) { .cols { grid-template-columns: 1fr; gap: 1.75rem; } }
 
-  h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.12rem;
-    margin: 0 0 1.1rem;
-  }
+  h2 { font-size: 1rem; font-weight: 600; margin: 0 0 0.9rem; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem 0.9rem; }
-  .span2 { grid-column: 1 / -1; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 0.8rem; }
 
-  label { display: block; }
-
-  .lab {
-    display: block;
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-bottom: 0.28rem;
-  }
+  .lab { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 0.25rem; }
 
   input[type="number"], select {
     width: 100%;
     font: inherit;
     font-variant-numeric: tabular-nums;
-    color: var(--ink);
-    background: var(--panel);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 0.5rem 0.55rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.45rem 0.5rem;
   }
-  select { appearance: none; background-image: none; }
 
   input:focus-visible, select:focus-visible, button:focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
 
-  .checks {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.1rem;
-    margin-top: 0.2rem;
-  }
-  .check { display: flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; }
-  .check input { width: 1rem; height: 1rem; accent-color: var(--signal); }
+  .checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; }
+  .check { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+  .check input { width: 1rem; height: 1rem; accent-color: var(--accent); }
 
   button {
     grid-column: 1 / -1;
-    margin-top: 0.7rem;
+    margin-top: 0.5rem;
     font: inherit;
     font-weight: 500;
-    color: var(--panel);
-    background: var(--signal);
-    border: 1px solid var(--signal);
-    border-radius: 3px;
-    padding: 0.62rem 1rem;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 4px;
+    padding: 0.55rem 1rem;
     cursor: pointer;
   }
-  button:hover { background: #10474b; }
-  button[disabled] { opacity: 0.55; cursor: progress; }
+  button:hover { background: var(--accent-dark); }
+  button[disabled] { opacity: 0.6; cursor: progress; }
 
-  /* --- result ------------------------------------------------------- */
-  .result { border-top: 3px solid var(--ink); padding-top: 1.1rem; }
-
-  .empty { color: var(--muted); font-size: 0.92rem; max-width: 34ch; }
+  .result { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem 1.2rem; }
+  .empty { color: var(--muted); font-size: 0.9rem; margin: 0; }
 
   .headline {
-    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    font-size: clamp(2.6rem, 9vw, 3.9rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    margin: 0.2rem 0 0.1rem;
+    margin: 0.1rem 0 0.1rem;
   }
-  .headline .unit { font-size: 0.32em; color: var(--muted); letter-spacing: 0; }
+  .headline .unit { font-size: 0.5em; font-weight: 400; color: var(--muted); }
 
-  .range-note { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.5rem; }
-  .range-note b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .range-note { color: var(--muted); font-size: 0.88rem; margin: 0 0 1.1rem; }
+  .range-note b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  /* interval scale: the model's real output is a range, so the range is
-     what gets the visual weight, not the point estimate */
-  .scale { position: relative; height: 2.9rem; margin-bottom: 0.2rem; }
-  .axis {
-    position: absolute; left: 0; right: 0; top: 1.5rem;
-    height: 1px; background: var(--rule);
-  }
-  .band {
-    position: absolute; top: 0.95rem; height: 1.15rem;
-    background: var(--signal-soft);
-    border-left: 1px solid var(--signal);
-    border-right: 1px solid var(--signal);
-    left: 0; width: 0;
-  }
-  .marker {
-    position: absolute; top: 0.45rem; height: 2.15rem;
-    width: 2px; background: var(--signal); left: 0;
-  }
-  .ticks {
-    display: flex; justify-content: space-between;
-    font-size: 0.76rem; color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .band, .marker { transition: left 420ms cubic-bezier(.2,.7,.3,1), width 420ms cubic-bezier(.2,.7,.3,1); }
-  }
+  .scale { position: relative; height: 2.2rem; }
+  .axis { position: absolute; left: 0; right: 0; top: 1.1rem; height: 1px; background: var(--line); }
+  .band { position: absolute; top: 0.65rem; height: 0.9rem; background: var(--band);
+          border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  .marker { position: absolute; top: 0.3rem; height: 1.6rem; width: 2px; background: var(--accent); }
+  .ticks { display: flex; justify-content: space-between; font-size: 0.78rem;
+           color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .card { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
-  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.1rem; margin: 0; font-size: 0.87rem; }
-  dt { color: var(--muted); }
-  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .card { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 0.9rem; }
+  table { border-collapse: collapse; font-size: 0.86rem; width: 100%; }
+  td { padding: 0.18rem 0; vertical-align: top; }
+  td:first-child { color: var(--muted); padding-right: 1rem; white-space: nowrap; }
+  td:last-child { font-variant-numeric: tabular-nums; }
 
-  .err { color: #8a2f24; font-size: 0.88rem; }
+  .err { color: var(--error); font-size: 0.88rem; margin: 0; }
 
-  footer {
-    margin-top: 3rem; padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.85rem; color: var(--muted);
-  }
-  footer a { color: var(--signal); }
+  footer { margin-top: 2.25rem; padding-top: 0.9rem; border-top: 1px solid var(--line);
+           font-size: 0.86rem; color: var(--muted); }
+  footer a { color: var(--accent); margin-right: 1.2rem; }
 </style>
 </head>
 <body>
@@ -200,13 +153,10 @@
 
   <header>
     <h1>Hospital length-of-stay predictor</h1>
-    <p class="standfirst">Estimates how many days an inpatient admission is likely to last, and how uncertain that estimate is.</p>
+    <p class="sub">Estimates how many days an inpatient admission is likely to last, and how uncertain that estimate is.</p>
   </header>
 
-  <div class="notice">
-    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 15 14H1L8 1.5Zm0 4v4.2M8 11.3v.9"stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
-    <span>A portfolio demonstration, not a clinical tool. The bundled model is trained on synthetic data and must not inform decisions about real patients.</span>
-  </div>
+  <p class="notice">A portfolio demonstration, not a clinical tool. The model is trained on synthetic data and must not inform decisions about real patients.</p>
 
   <div class="cols">
 
@@ -217,9 +167,7 @@
         <label><span class="lab">Acuity score (0&ndash;10)</span><input type="number" id="severity_score" value="6.2" min="0" max="10" step="0.1"></label>
 
         <label><span class="lab">Admission type</span>
-          <select id="admission_type">
-            <option>Emergency</option><option>Urgent</option><option>Elective</option>
-          </select>
+          <select id="admission_type"><option>Emergency</option><option>Urgent</option><option>Elective</option></select>
         </label>
         <label><span class="lab">Service line</span>
           <select id="service_line">
@@ -247,9 +195,9 @@
       </div>
     </section>
 
-    <section class="result" aria-live="polite">
-      <div id="out">
-        <h2>Estimated stay</h2>
+    <section aria-live="polite">
+      <h2>Estimated stay</h2>
+      <div class="result" id="out">
         <p class="empty">Fill in the admission details and estimate a stay. The result is reported as a range, because individual length of stay is only weakly predictable.</p>
       </div>
       <div class="card" id="card"></div>
@@ -258,7 +206,7 @@
   </div>
 
   <footer>
-    <a href="/docs">API reference</a> &nbsp;&nbsp; <a href="/model-info">Model card</a>
+    <a href="/docs">API reference</a><a href="/model-info">Model card</a>
   </footer>
 </div>
 
@@ -278,35 +226,37 @@ function payload() {
 }
 
 function render(p) {
-  // Scale runs from 0 to a round number above the upper bound so the band's
-  // width is readable rather than filling the track.
   const top = Math.max(2, Math.ceil(p.upper_days * 1.25));
   const pct = v => (Math.min(v, top) / top * 100).toFixed(2) + "%";
+  const bandW = ((Math.min(p.upper_days, top) - p.lower_days) / top * 100).toFixed(2) + "%";
 
   out.innerHTML = `
-    <h2>Estimated stay</h2>
-    <p class="headline">${p.predicted_days.toFixed(1)}<span class="unit"> days</span></p>
+    <p class="headline">${p.predicted_days.toFixed(1)} <span class="unit">days</span></p>
     <p class="range-note">${Math.round(p.interval_coverage * 100)}% of comparable admissions fall between
       <b>${p.lower_days.toFixed(1)}</b> and <b>${p.upper_days.toFixed(1)}</b> days.</p>
     <div class="scale">
       <div class="axis"></div>
-      <div class="band" style="left:${pct(p.lower_days)};width:${((Math.min(p.upper_days,top)-p.lower_days)/top*100).toFixed(2)}%"></div>
+      <div class="band" style="left:${pct(p.lower_days)};width:${bandW}"></div>
       <div class="marker" style="left:${pct(p.predicted_days)}"></div>
     </div>
     <div class="ticks"><span>0</span><span>${(top/2).toFixed(0)}</span><span>${top} days</span></div>`;
+}
+
+function showError(msg) {
+  out.innerHTML = `<p class="err">${msg}</p>`;
 }
 
 async function loadCard() {
   try {
     const m = await (await fetch("/model-info")).json();
     const t = m.metrics.test, i = m.metrics.interval;
-    card.innerHTML = `<dl>
-      <dt>Model</dt><dd>${m.selected_model.replace(/_/g," ")}</dd>
-      <dt>Mean absolute error</dt><dd>${t.mae.toFixed(2)} days</dd>
-      <dt>Interval coverage</dt><dd>${(i.realised_coverage*100).toFixed(0)}% actual vs ${(i.nominal_coverage*100).toFixed(0)}% nominal</dd>
-      <dt>Training rows</dt><dd>${m.n_train.toLocaleString()}</dd>
-      <dt>Data</dt><dd>${m.data_is_synthetic ? "Synthetic" : "Real extract"}</dd>
-    </dl>`;
+    card.innerHTML = `<table>
+      <tr><td>Model</td><td>${m.selected_model.replace(/_/g," ")}</td></tr>
+      <tr><td>Mean absolute error</td><td>${t.mae.toFixed(2)} days</td></tr>
+      <tr><td>Interval coverage</td><td>${(i.realised_coverage*100).toFixed(0)}% actual vs ${(i.nominal_coverage*100).toFixed(0)}% nominal</td></tr>
+      <tr><td>Training rows</td><td>${m.n_train.toLocaleString()}</td></tr>
+      <tr><td>Data</td><td>${m.data_is_synthetic ? "Synthetic" : "Real extract"}</td></tr>
+    </table>`;
   } catch { card.innerHTML = ""; }
 }
 
@@ -323,14 +273,14 @@ document.getElementById("go").addEventListener("click", async e => {
     if (res.status === 422) {
       const d = await res.json();
       const f = d.detail?.[0];
-      out.innerHTML = `<h2>Estimated stay</h2><p class="err">Check the ${f?.loc?.slice(-1)[0] ?? "input"} field: ${f?.msg ?? "value is out of range"}.</p>`;
+      showError(`Check the ${f?.loc?.slice(-1)[0] ?? "input"} field: ${f?.msg ?? "value is out of range"}.`);
     } else if (!res.ok) {
-      out.innerHTML = `<h2>Estimated stay</h2><p class="err">The service returned ${res.status}. If the model has not been trained yet, run the training step and restart.</p>`;
+      showError(`The service returned ${res.status}. If the model has not been trained yet, run training and restart.`);
     } else {
       render(await res.json());
     }
   } catch {
-    out.innerHTML = `<h2>Estimated stay</h2><p class="err">Could not reach the service. Check that it is running.</p>`;
+    showError("Could not reach the service. Check that it is running.");
   }
   btn.disabled = false;
   btn.textContent = "Estimate stay";
